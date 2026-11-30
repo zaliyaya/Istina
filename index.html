@@ -3465,6 +3465,13 @@ window.__resources = {}
           </div>
       </div>
       <sc-if value="{{ allMetrics }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ kitchenLegend }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#5b5850;margin-bottom:10px">
+            <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#e3f0dc;margin-right:5px"></span>{{ kitchenLegendGood }}</span>
+            <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#f8dcd8;margin-right:5px"></span>наценка ниже обычной или заметно ниже медианы группы</span>
+            <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#fbeccc;margin-right:5px"></span>наценка ниже медианы группы</span>
+          </div>
+        </sc-if>
         <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
           <div role="table" aria-label="Все показатели по неделям" style="width:max-content;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums">
             <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8">
@@ -3492,7 +3499,7 @@ window.__resources = {}
                     <sc-if value="{{ cell.editable }}" hint-placeholder-val="{{ false }}">
                       <input value="{{ cell.value }}" onChange="{{ cell.onChange }}" aria-label="{{ cell.inputLabel }}" placeholder="—" inputmode="decimal" style="width:74px;font:inherit;text-align:right;padding:2px 5px;border-radius:5px;border:1px solid #d8d0c2;background:#fff;color:#a86b1f">
                     </sc-if>
-                    <sc-if value="{{ cell.readOnly }}" hint-placeholder-val="{{ true }}">{{ cell.value }}</sc-if>
+                    <sc-if value="{{ cell.readOnly }}" hint-placeholder-val="{{ true }}"><span style="background:{{ cell.highlight }};color:{{ cell.color }};border-radius:4px;padding:1px 4px">{{ cell.value }}</span></sc-if>
                   </div>
                 </sc-for>
               </div>
@@ -4482,6 +4489,13 @@ window.__resources = {}
           </div>
       </div>
       <sc-if value="{{ allMetrics }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ kitchenLegend }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#5b5850;margin-bottom:10px">
+            <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#e3f0dc;margin-right:5px"></span>{{ kitchenLegendGood }}</span>
+            <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#f8dcd8;margin-right:5px"></span>наценка ниже обычной или заметно ниже медианы группы</span>
+            <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#fbeccc;margin-right:5px"></span>наценка ниже медианы группы</span>
+          </div>
+        </sc-if>
         <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
           <div role="table" aria-label="Все показатели по неделям" style="width:max-content;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums">
             <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8">
@@ -4509,7 +4523,7 @@ window.__resources = {}
                     <sc-if value="{{ cell.editable }}" hint-placeholder-val="{{ false }}">
                       <input value="{{ cell.value }}" onChange="{{ cell.onChange }}" aria-label="{{ cell.inputLabel }}" placeholder="—" inputmode="decimal" style="width:74px;font:inherit;text-align:right;padding:2px 5px;border-radius:5px;border:1px solid #d8d0c2;background:#fff;color:#a86b1f">
                     </sc-if>
-                    <sc-if value="{{ cell.readOnly }}" hint-placeholder-val="{{ true }}">{{ cell.value }}</sc-if>
+                    <sc-if value="{{ cell.readOnly }}" hint-placeholder-val="{{ true }}"><span style="background:{{ cell.highlight }};color:{{ cell.color }};border-radius:4px;padding:1px 4px">{{ cell.value }}</span></sc-if>
                   </div>
                 </sc-for>
               </div>
@@ -6772,10 +6786,10 @@ class Component extends DCLogic {
     };
     // Низкая наценка подсвечивается: до 100% — красным, до 150% — оранжевым,
     // до 200% — жёлтым. К остальным показателям это не применяется.
-    const markupColor = (agg) => {
+    const markupColor = (agg, metric = tableMetric) => {
       // у кухни наценка сравнивается относительно (см. kitchenFlags ниже)
       if (section === 'kitchen') return '';
-      if (tableMetric !== 'markup' || !(agg.costTotal > 0)) return '';
+      if (metric !== 'markup' || !(agg.costTotal > 0)) return '';
       const pct = (agg.profit / agg.costTotal) * 100;
       if (pct < 100) return '#b23b3b';
       if (pct < 150) return '#c4661f';
@@ -6791,17 +6805,17 @@ class Component extends DCLogic {
     const flagOn = section === 'kitchen' && tableMetric !== 'cost';
     const isService = (cat) => /без категории|обслуживан|билет/i.test(cat || '');
     const kitchenGroup = (cat) => (/бизнес/i.test(cat || '') ? 'business' : 'menu');
-    const weekFlag = (agg, avg) => {
+    const weekFlag = (agg, avg, metric = tableMetric) => {
       if (!flagOn || avg == null || !(avg > 0)) return '';
-      const v = sortMetricVal(agg, tableMetric);
+      const v = sortMetricVal(agg, metric);
       if (!(v >= 0)) return '';
       const r = v / avg;
-      if (tableMetric === 'markup') return r <= 0.85 ? KF.bad : r >= 1.15 ? KF.good : '';
+      if (metric === 'markup') return r <= 0.85 ? KF.bad : r >= 1.15 ? KF.good : '';
       return r >= 1.5 ? KF.good : r <= 0.5 ? KF.bad : '';
     };
     // среднее строки по неделям, где есть данные; меньше трёх недель — не сравниваем
-    const rowAvg = (weekAggs) => {
-      const vals = weekAggs.map(a => sortMetricVal(a, tableMetric)).filter(v => v >= 0);
+    const rowAvg = (weekAggs, metric = tableMetric) => {
+      const vals = weekAggs.map(a => sortMetricVal(a, metric)).filter(v => v >= 0);
       return vals.length >= 3 ? vals.reduce((x, y) => x + y, 0) / vals.length : null;
     };
     const cell = (agg, dim, bg) => ({
@@ -6867,14 +6881,19 @@ class Component extends DCLogic {
 
     // Итог позиции против своей группы: верхние и нижние 15% по количеству,
     // выручке и прибыли; наценка — заметно ниже медианы группы.
-    const totalFlag = new Map();
+    const belowMarkupMedian = (value, median) => value < median * 0.7 ? KF.bad : value < median * 0.85 ? KF.warn : '';
+    const groupItems = new Map();
     if (flagOn) {
-      const groups = {};
       for (const c of catEntries) {
         if (isService(c.name)) continue;
-        for (const it of c.items) (groups[kitchenGroup(c.name)] = groups[kitchenGroup(c.name)] || []).push(it);
+        const group = kitchenGroup(c.name);
+        if (!groupItems.has(group)) groupItems.set(group, []);
+        groupItems.get(group).push(...c.items);
       }
-      for (const items of Object.values(groups)) {
+    }
+    const totalFlag = new Map();
+    if (!allMetrics) {
+      for (const items of groupItems.values()) {
         const vals = items.map(it => sortMetricVal(it.total, tableMetric)).filter(v => v >= 0).sort((a, b) => a - b);
         if (vals.length < 6) continue;
         const q = (p) => vals[Math.min(vals.length - 1, Math.floor(p * vals.length))];
@@ -6882,7 +6901,7 @@ class Component extends DCLogic {
         for (const it of items) {
           const v = sortMetricVal(it.total, tableMetric);
           if (!(v >= 0)) continue;
-          if (tableMetric === 'markup') totalFlag.set(it, v < med * 0.7 ? KF.bad : v < med * 0.85 ? KF.warn : '');
+          if (tableMetric === 'markup') totalFlag.set(it, belowMarkupMedian(v, med));
           else totalFlag.set(it, v >= hi ? KF.good : v <= lo ? KF.bad : '');
         }
       }
@@ -6967,9 +6986,24 @@ class Component extends DCLogic {
       }
     }
     const allMetricGrid = allMetricColumns.length ? `240px repeat(${allMetricColumns.length}, 108px)` : '240px';
+    const weeklyMarkupMedians = new Map();
+    if (allMetrics) {
+      for (const [group, items] of groupItems) {
+        const medians = new Map();
+        for (const week of weeksSel) {
+          const values = items.map(it => it.weekMap.get(week)).filter(Boolean)
+            .map(agg => sortMetricVal(agg, 'markup')).filter(v => v >= 0).sort((a, b) => a - b);
+          if (values.length >= 6) medians.set(week, values[Math.floor(values.length / 2)]);
+        }
+        weeklyMarkupMedians.set(group, medians);
+      }
+    }
     const allMetricRow = ({ category, item, total, byWeek, grand = false }) => {
       const name = grand ? 'Итого' : (item || category.name);
       const isCategory = !grand && !item;
+      const compareMarkup = !grand && section === 'kitchen' && !isService(category.name);
+      const avgMarkup = compareMarkup ? rowAvg(Array.from(byWeek.values()), 'markup') : null;
+      const medians = compareMarkup && item ? weeklyMarkupMedians.get(kitchenGroup(category.name)) : null;
       const expanded = isCategory && Boolean(searchNorm || this.state.expanded[category.key]);
       const background = grand ? '#f2efe8' : isCategory ? '#faf9f6' : '#fff';
       return {
@@ -6980,9 +7014,21 @@ class Component extends DCLogic {
           const { metric, border } = column;
           const editable = column.baseline && !grand && section === 'kitchen';
           const agg = column.total ? total : byWeek.get(column.week);
+          let highlight = '';
+          if (metric === 'markup' && agg && compareMarkup) {
+            highlight = weekFlag(agg, avgMarkup, metric);
+            const median = medians?.get(column.week);
+            const value = sortMetricVal(agg, metric);
+            if (median != null && value >= 0) {
+              const peerFlag = belowMarkupMedian(value, median);
+              if (highlight !== KF.bad) highlight = peerFlag || highlight;
+            }
+          }
           return {
             border, editable, readOnly: !editable,
             background: column.total || grand ? column.background : column.bodyBackground,
+            highlight: highlight || 'transparent',
+            color: metric === 'markup' && agg ? markupColor(agg, metric) : '',
             value: editable ? this.getBaseline(metric, section, category.name, item) : agg ? metricValue(agg, metric) : '—',
             inputLabel: editable ? `${name} · ${metric === 'markup' ? 'базовая наценка' : 'базовая себестоимость'}` : '',
             onChange: editable ? (e) => this.setBaseline(metric, section, category.name, item, e.target.value) : undefined,
@@ -7274,7 +7320,7 @@ class Component extends DCLogic {
         : 'Загружаю общие гипотезы…',
       hypSyncColor: HYPOTHESES_API && this.state.hypSyncError ? '#b23b3b' : '#8a8579',
       kitchenLegend: tab === 'table' && section === 'kitchen' && this.state.tableMetric !== 'cost',
-      kitchenLegendGood: this.state.tableMetric === 'markup' ? 'наценка выше обычной' : 'сильная неделя или лидер группы',
+      kitchenLegendGood: allMetrics || tableMetric === 'markup' ? 'наценка выше обычной' : 'сильная неделя или лидер группы',
       kitchenLegendBad: this.state.tableMetric === 'markup' ? 'наценка ниже обычной или ниже медианы группы' : 'провал недели или аутсайдер группы',
       nav: Object.fromEntries(Object.keys(PAGE_SLUGS).map((k) => [k, k === tab ? { bg: '#ffffff', color: '#20201d' } : { bg: 'transparent', color: '#5b5850' }])),
       tabIsDashboard: tab === 'dashboard', tabIsTable: tab === 'table', tabIsData: tab === 'data', tabIsInsights: tab === 'insights',
