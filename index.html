@@ -3466,21 +3466,21 @@ window.__resources = {}
       </div>
       <sc-if value="{{ allMetrics }}" hint-placeholder-val="{{ false }}">
         <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
-          <div role="table" aria-label="Все показатели по неделям" style="width:max-content;font-size:13px;font-variant-numeric:tabular-nums">
-            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;font-weight:700">
+          <div role="table" aria-label="Все показатели по неделям" style="width:max-content;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums">
+            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8">
               <div role="columnheader" style="position:sticky;left:0;z-index:1;padding:10px 14px;background:#f2efe8">Категория / позиция</div>
               <sc-for list="{{ metricGroups }}" as="group" hint-placeholder-count="5">
                 <div role="columnheader" style="grid-column:{{ group.span }};text-align:center;border-left:1px solid #d8d0c2;padding:10px 4px;background:{{ group.background }}">{{ group.label }}</div>
               </sc-for>
             </div>
-            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;color:#5b5850;font-size:12px;font-weight:600">
+            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;color:#5b5850;font-size:11px">
               <div role="columnheader" style="position:sticky;left:0;z-index:1;background:#f2efe8"></div>
               <sc-for list="{{ allMetricColumns }}" as="column" hint-placeholder-count="8">
                 <div role="columnheader" style="text-align:right;white-space:nowrap;padding:8px;border-left:{{ column.border }};background:{{ column.background }}">{{ column.label }}</div>
               </sc-for>
             </div>
             <sc-for list="{{ allMetricRows }}" as="row" hint-placeholder-count="5">
-              <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};align-items:stretch;background:{{ row.background }};font-weight:{{ row.weight }};border-top:1px solid #eeeae1">
+              <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};align-items:stretch;background:{{ row.background }};border-top:1px solid #eeeae1">
                 <div role="rowheader" style="position:sticky;left:0;z-index:1;background:{{ row.background }};padding:8px 12px 8px {{ row.padding }}">
                   <sc-if value="{{ row.isCategory }}" hint-placeholder-val="{{ true }}">
                     <button aria-expanded="{{ row.expanded }}" onClick="{{ row.onToggle }}" style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer">{{ row.arrow }} {{ row.name }}</button>
@@ -3488,7 +3488,7 @@ window.__resources = {}
                   <sc-if value="{{ row.isPlain }}" hint-placeholder-val="{{ false }}">{{ row.name }}</sc-if>
                 </div>
                 <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="8">
-                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ cell.background }}">
+                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ row.background }}">
                     <sc-if value="{{ cell.editable }}" hint-placeholder-val="{{ false }}">
                       <input value="{{ cell.value }}" onChange="{{ cell.onChange }}" aria-label="{{ cell.inputLabel }}" placeholder="—" inputmode="decimal" style="width:74px;font:inherit;text-align:right;padding:2px 5px;border-radius:5px;border:1px solid #d8d0c2;background:#fff;color:#a86b1f">
                     </sc-if>
@@ -4483,21 +4483,21 @@ window.__resources = {}
       </div>
       <sc-if value="{{ allMetrics }}" hint-placeholder-val="{{ false }}">
         <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
-          <div role="table" aria-label="Все показатели по неделям" style="width:max-content;font-size:13px;font-variant-numeric:tabular-nums">
-            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;font-weight:700">
+          <div role="table" aria-label="Все показатели по неделям" style="width:max-content;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums">
+            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8">
               <div role="columnheader" style="position:sticky;left:0;z-index:1;padding:10px 14px;background:#f2efe8">Категория / позиция</div>
               <sc-for list="{{ metricGroups }}" as="group" hint-placeholder-count="5">
                 <div role="columnheader" style="grid-column:{{ group.span }};text-align:center;border-left:1px solid #d8d0c2;padding:10px 4px;background:{{ group.background }}">{{ group.label }}</div>
               </sc-for>
             </div>
-            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;color:#5b5850;font-size:12px;font-weight:600">
+            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;color:#5b5850;font-size:11px">
               <div role="columnheader" style="position:sticky;left:0;z-index:1;background:#f2efe8"></div>
               <sc-for list="{{ allMetricColumns }}" as="column" hint-placeholder-count="8">
                 <div role="columnheader" style="text-align:right;white-space:nowrap;padding:8px;border-left:{{ column.border }};background:{{ column.background }}">{{ column.label }}</div>
               </sc-for>
             </div>
             <sc-for list="{{ allMetricRows }}" as="row" hint-placeholder-count="5">
-              <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};align-items:stretch;background:{{ row.background }};font-weight:{{ row.weight }};border-top:1px solid #eeeae1">
+              <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};align-items:stretch;background:{{ row.background }};border-top:1px solid #eeeae1">
                 <div role="rowheader" style="position:sticky;left:0;z-index:1;background:{{ row.background }};padding:8px 12px 8px {{ row.padding }}">
                   <sc-if value="{{ row.isCategory }}" hint-placeholder-val="{{ true }}">
                     <button aria-expanded="{{ row.expanded }}" onClick="{{ row.onToggle }}" style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer">{{ row.arrow }} {{ row.name }}</button>
@@ -4505,7 +4505,7 @@ window.__resources = {}
                   <sc-if value="{{ row.isPlain }}" hint-placeholder-val="{{ false }}">{{ row.name }}</sc-if>
                 </div>
                 <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="8">
-                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ cell.background }}">
+                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ row.background }}">
                     <sc-if value="{{ cell.editable }}" hint-placeholder-val="{{ false }}">
                       <input value="{{ cell.value }}" onChange="{{ cell.onChange }}" aria-label="{{ cell.inputLabel }}" placeholder="—" inputmode="decimal" style="width:74px;font:inherit;text-align:right;padding:2px 5px;border-radius:5px;border:1px solid #d8d0c2;background:#fff;color:#a86b1f">
                     </sc-if>
@@ -6960,22 +6960,24 @@ class Component extends DCLogic {
       }
     }
     const allMetricGrid = allMetricColumns.length ? `240px repeat(${allMetricColumns.length}, 108px)` : '240px';
+    // Цвет категории сохраняется при сортировке и фильтрации строк.
+    const categoryHues = new Map(Array.from(catSet).sort((a, b) => a.localeCompare(b, 'ru'))
+      .map((name, index) => [name, Math.round(index * 137.508) % 360]));
     const allMetricRow = ({ category, item, total, byWeek, grand = false }) => {
       const name = grand ? 'Итого' : (item || category.name);
       const isCategory = !grand && !item;
       const expanded = isCategory && Boolean(searchNorm || this.state.expanded[category.key]);
-      const background = grand ? '#f2efe8' : isCategory ? '#faf9f6' : '#fff';
+      const background = grand ? '#f2efe8' : `hsl(${categoryHues.get(category.name)} 38% ${isCategory ? 90 : 95}%)`;
       return {
         name, isCategory, isPlain: !isCategory, expanded, arrow: expanded ? '▾' : '▸',
         onToggle: isCategory ? () => this.toggleCategory(category.key) : undefined,
-        background, weight: isCategory || grand ? 700 : 400, padding: item ? '28px' : '12px',
+        background, padding: item ? '28px' : '12px',
         cells: allMetricColumns.map(column => {
           const { metric, border } = column;
           const editable = column.baseline && !grand && section === 'kitchen';
           const agg = column.total ? total : byWeek.get(column.week);
           return {
             border, editable, readOnly: !editable,
-            background: column.total ? '#efe9dc' : background,
             value: editable ? this.getBaseline(metric, section, category.name, item) : agg ? metricValue(agg, metric) : '—',
             inputLabel: editable ? `${name} · ${metric === 'markup' ? 'базовая наценка' : 'базовая себестоимость'}` : '',
             onChange: editable ? (e) => this.setBaseline(metric, section, category.name, item, e.target.value) : undefined,
