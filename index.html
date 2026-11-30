@@ -3488,7 +3488,7 @@ window.__resources = {}
                   <sc-if value="{{ row.isPlain }}" hint-placeholder-val="{{ false }}">{{ row.name }}</sc-if>
                 </div>
                 <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="8">
-                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ row.background }}">
+                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ cell.background }}">
                     <sc-if value="{{ cell.editable }}" hint-placeholder-val="{{ false }}">
                       <input value="{{ cell.value }}" onChange="{{ cell.onChange }}" aria-label="{{ cell.inputLabel }}" placeholder="—" inputmode="decimal" style="width:74px;font:inherit;text-align:right;padding:2px 5px;border-radius:5px;border:1px solid #d8d0c2;background:#fff;color:#a86b1f">
                     </sc-if>
@@ -4505,7 +4505,7 @@ window.__resources = {}
                   <sc-if value="{{ row.isPlain }}" hint-placeholder-val="{{ false }}">{{ row.name }}</sc-if>
                 </div>
                 <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="8">
-                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ row.background }}">
+                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ cell.background }}">
                     <sc-if value="{{ cell.editable }}" hint-placeholder-val="{{ false }}">
                       <input value="{{ cell.value }}" onChange="{{ cell.onChange }}" aria-label="{{ cell.inputLabel }}" placeholder="—" inputmode="decimal" style="width:74px;font:inherit;text-align:right;padding:2px 5px;border-radius:5px;border:1px solid #d8d0c2;background:#fff;color:#a86b1f">
                     </sc-if>
@@ -6941,9 +6941,16 @@ class Component extends DCLogic {
     ];
     const metricGroups = [];
     const allMetricColumns = [];
+    const metricColors = {
+      markup: { header: '#e7deef', body: '#f4eff8' },
+      cost: { header: '#d9e6ed', body: '#edf4f8' },
+      qty: { header: '#dbe9dc', body: '#eef5ee' },
+      revenue: { header: '#ece2cc', body: '#f8f3e6' },
+      profit: { header: '#efdde1', body: '#f9eef0' },
+    };
     if (allMetrics && weeksSel.length) {
-      for (const [index, metric] of metricDefs.entries()) {
-        const background = index % 2 ? '#eae4d8' : '#f2efe8';
+      for (const metric of metricDefs) {
+        const colors = metricColors[metric.key];
         const columns = weeksSel.map(week => ({ week, label: weekLabel(week) }));
         if (metric.key === 'markup' || metric.key === 'cost') {
           columns.unshift({ baseline: true, label: metric.key === 'markup' ? 'База, %' : 'База, ₽' });
@@ -6951,23 +6958,20 @@ class Component extends DCLogic {
         if (metric.key === 'cost') columns.push({ total: true, label: 'Итого' });
         metricGroups.push({
           label: metric.key === 'cost' ? 'Себестоимость за ед.' : metric.label,
-          span: `span ${columns.length}`, background,
+          span: `span ${columns.length}`, background: colors.header,
         });
         allMetricColumns.push(...columns.map((column, i) => ({
-          ...column, metric: metric.key, background: column.total ? '#e6dfd0' : background,
+          ...column, metric: metric.key, background: colors.header, bodyBackground: colors.body,
           border: i === 0 ? '1px solid #d8d0c2' : 'none',
         })));
       }
     }
     const allMetricGrid = allMetricColumns.length ? `240px repeat(${allMetricColumns.length}, 108px)` : '240px';
-    // Цвет категории сохраняется при сортировке и фильтрации строк.
-    const categoryHues = new Map(Array.from(catSet).sort((a, b) => a.localeCompare(b, 'ru'))
-      .map((name, index) => [name, Math.round(index * 137.508) % 360]));
     const allMetricRow = ({ category, item, total, byWeek, grand = false }) => {
       const name = grand ? 'Итого' : (item || category.name);
       const isCategory = !grand && !item;
       const expanded = isCategory && Boolean(searchNorm || this.state.expanded[category.key]);
-      const background = grand ? '#f2efe8' : `hsl(${categoryHues.get(category.name)} 38% ${isCategory ? 90 : 95}%)`;
+      const background = grand ? '#f2efe8' : isCategory ? '#faf9f6' : '#fff';
       return {
         name, isCategory, isPlain: !isCategory, expanded, arrow: expanded ? '▾' : '▸',
         onToggle: isCategory ? () => this.toggleCategory(category.key) : undefined,
@@ -6978,6 +6982,7 @@ class Component extends DCLogic {
           const agg = column.total ? total : byWeek.get(column.week);
           return {
             border, editable, readOnly: !editable,
+            background: column.total || grand ? column.background : column.bodyBackground,
             value: editable ? this.getBaseline(metric, section, category.name, item) : agg ? metricValue(agg, metric) : '—',
             inputLabel: editable ? `${name} · ${metric === 'markup' ? 'базовая наценка' : 'базовая себестоимость'}` : '',
             onChange: editable ? (e) => this.setBaseline(metric, section, category.name, item, e.target.value) : undefined,
