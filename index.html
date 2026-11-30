@@ -3456,51 +3456,6 @@ window.__resources = {}
 
     <!-- TABLE TAB -->
     <sc-if value="{{ tabIsTable }}" hint-placeholder-val="{{ false }}">
-      <section aria-label="Все показатели за период" style="margin:0 0 24px">
-        <h2 style="margin:0 0 10px;font-size:17px;color:#20201d">Все показатели за период</h2>
-        <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
-          <div role="table" style="width:100%;min-width:700px;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums">
-            <div role="rowgroup" style="background:#f2efe8;color:#5b5850">
-              <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))">
-                <div role="columnheader" style="position:sticky;left:0;min-width:155px;background:#f2efe8;text-align:left;padding:11px 12px">Категория / позиция</div>
-                <sc-for list="{{ summaryColumns }}" as="column" hint-placeholder-count="5">
-                  <div role="columnheader" style="text-align:right;white-space:nowrap;padding:11px 12px">{{ column }}</div>
-                </sc-for>
-              </div>
-            </div>
-            <div role="rowgroup">
-              <sc-for list="{{ summaryRows }}" as="row" hint-placeholder-count="6">
-                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr));background:{{ row.background }};font-weight:{{ row.weight }}">
-                  <div role="rowheader" style="position:sticky;left:0;background:{{ row.background }};text-align:left;font-weight:inherit;padding:9px 12px;border-top:1px solid #eeeae1">
-                    <sc-if value="{{ row.isCategory }}" hint-placeholder-val="{{ true }}">
-                      <button aria-expanded="{{ row.expanded }}" onClick="{{ row.onToggle }}" style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer">{{ row.arrow }} {{ row.name }}</button>
-                    </sc-if>
-                    <sc-if value="{{ row.isItem }}" hint-placeholder-val="{{ false }}">
-                      <span style="display:block;padding-left:15px">{{ row.name }}</span>
-                    </sc-if>
-                  </div>
-                  <sc-for list="{{ row.values }}" as="value" hint-placeholder-count="5">
-                    <div role="cell" style="text-align:right;white-space:nowrap;padding:9px 12px;border-top:1px solid #eeeae1">{{ value }}</div>
-                  </sc-for>
-                </div>
-              </sc-for>
-              <sc-if value="{{ noCategoryRows }}" hint-placeholder-val="{{ false }}">
-                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))"><div role="cell" style="grid-column:1/-1;padding:12px;color:#8a8579">Нет данных по выбранным фильтрам</div></div>
-              </sc-if>
-            </div>
-            <sc-if value="{{ hasSummaryRows }}" hint-placeholder-val="{{ true }}">
-              <div role="rowgroup" style="background:#e6dfd0;font-weight:700">
-                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))">
-                  <div role="rowheader" style="position:sticky;left:0;background:#e6dfd0;text-align:left;padding:10px 12px">Итого</div>
-                  <sc-for list="{{ summaryTotals }}" as="value" hint-placeholder-count="5">
-                    <div role="cell" style="text-align:right;white-space:nowrap;padding:10px 12px">{{ value }}</div>
-                  </sc-for>
-                </div>
-              </div>
-            </sc-if>
-          </div>
-        </div>
-      </section>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
         <h2 style="margin:0;font-size:17px;color:#20201d">Динамика по неделям</h2>
           <div style="display:flex;flex-wrap:wrap;gap:4px;background:#eeeae1;border-radius:8px;padding:3px">
@@ -3509,6 +3464,46 @@ window.__resources = {}
             </sc-for>
           </div>
       </div>
+      <sc-if value="{{ allMetrics }}" hint-placeholder-val="{{ false }}">
+        <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
+          <div role="table" aria-label="Все показатели по неделям" style="width:max-content;font-size:13px;font-variant-numeric:tabular-nums">
+            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;font-weight:700">
+              <div role="columnheader" style="position:sticky;left:0;z-index:1;padding:10px 14px;background:#f2efe8">Категория / позиция</div>
+              <sc-for list="{{ metricGroups }}" as="group" hint-placeholder-count="5">
+                <div role="columnheader" style="grid-column:{{ group.span }};text-align:center;border-left:1px solid #d8d0c2;padding:10px 4px;background:{{ group.background }}">{{ group.label }}</div>
+              </sc-for>
+            </div>
+            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;color:#5b5850;font-size:12px;font-weight:600">
+              <div role="columnheader" style="position:sticky;left:0;z-index:1;background:#f2efe8"></div>
+              <sc-for list="{{ allMetricColumns }}" as="column" hint-placeholder-count="8">
+                <div role="columnheader" style="text-align:right;white-space:nowrap;padding:8px;border-left:{{ column.border }};background:{{ column.background }}">{{ column.label }}</div>
+              </sc-for>
+            </div>
+            <sc-for list="{{ allMetricRows }}" as="row" hint-placeholder-count="5">
+              <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};align-items:stretch;background:{{ row.background }};font-weight:{{ row.weight }};border-top:1px solid #eeeae1">
+                <div role="rowheader" style="position:sticky;left:0;z-index:1;background:{{ row.background }};padding:8px 12px 8px {{ row.padding }}">
+                  <sc-if value="{{ row.isCategory }}" hint-placeholder-val="{{ true }}">
+                    <button aria-expanded="{{ row.expanded }}" onClick="{{ row.onToggle }}" style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer">{{ row.arrow }} {{ row.name }}</button>
+                  </sc-if>
+                  <sc-if value="{{ row.isPlain }}" hint-placeholder-val="{{ false }}">{{ row.name }}</sc-if>
+                </div>
+                <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="8">
+                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ cell.background }}">
+                    <sc-if value="{{ cell.editable }}" hint-placeholder-val="{{ false }}">
+                      <input value="{{ cell.value }}" onChange="{{ cell.onChange }}" aria-label="{{ cell.inputLabel }}" placeholder="—" inputmode="decimal" style="width:74px;font:inherit;text-align:right;padding:2px 5px;border-radius:5px;border:1px solid #d8d0c2;background:#fff;color:#a86b1f">
+                    </sc-if>
+                    <sc-if value="{{ cell.readOnly }}" hint-placeholder-val="{{ true }}">{{ cell.value }}</sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noCategoryRows }}" hint-placeholder-val="{{ false }}">
+              <div style="position:sticky;left:0;width:240px;padding:12px;color:#8a8579">Ничего не найдено</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ singleMetric }}" hint-placeholder-val="{{ true }}">
       <sc-if value="{{ kitchenLegend }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px;color:#5b5850;margin:-2px 0 12px">
           <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#e3f0dc;margin-right:5px"></span>{{ kitchenLegendGood }}</span>
@@ -3584,6 +3579,7 @@ window.__resources = {}
           </div>
         </sc-if>
       </div>
+      </sc-if>
     </sc-if>
 
     <!-- DATA TAB -->
@@ -4477,51 +4473,6 @@ window.__resources = {}
 
     <!-- TABLE TAB -->
     <sc-if value="{{ tabIsTable }}" hint-placeholder-val="{{ false }}">
-      <section aria-label="Все показатели за период" style="margin:0 0 24px">
-        <h2 style="margin:0 0 10px;font-size:17px;color:#20201d">Все показатели за период</h2>
-        <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
-          <div role="table" style="width:100%;min-width:700px;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums">
-            <div role="rowgroup" style="background:#f2efe8;color:#5b5850">
-              <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))">
-                <div role="columnheader" style="position:sticky;left:0;min-width:155px;background:#f2efe8;text-align:left;padding:11px 12px">Категория / позиция</div>
-                <sc-for list="{{ summaryColumns }}" as="column" hint-placeholder-count="5">
-                  <div role="columnheader" style="text-align:right;white-space:nowrap;padding:11px 12px">{{ column }}</div>
-                </sc-for>
-              </div>
-            </div>
-            <div role="rowgroup">
-              <sc-for list="{{ summaryRows }}" as="row" hint-placeholder-count="6">
-                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr));background:{{ row.background }};font-weight:{{ row.weight }}">
-                  <div role="rowheader" style="position:sticky;left:0;background:{{ row.background }};text-align:left;font-weight:inherit;padding:9px 12px;border-top:1px solid #eeeae1">
-                    <sc-if value="{{ row.isCategory }}" hint-placeholder-val="{{ true }}">
-                      <button aria-expanded="{{ row.expanded }}" onClick="{{ row.onToggle }}" style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer">{{ row.arrow }} {{ row.name }}</button>
-                    </sc-if>
-                    <sc-if value="{{ row.isItem }}" hint-placeholder-val="{{ false }}">
-                      <span style="display:block;padding-left:15px">{{ row.name }}</span>
-                    </sc-if>
-                  </div>
-                  <sc-for list="{{ row.values }}" as="value" hint-placeholder-count="5">
-                    <div role="cell" style="text-align:right;white-space:nowrap;padding:9px 12px;border-top:1px solid #eeeae1">{{ value }}</div>
-                  </sc-for>
-                </div>
-              </sc-for>
-              <sc-if value="{{ noCategoryRows }}" hint-placeholder-val="{{ false }}">
-                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))"><div role="cell" style="grid-column:1/-1;padding:12px;color:#8a8579">Нет данных по выбранным фильтрам</div></div>
-              </sc-if>
-            </div>
-            <sc-if value="{{ hasSummaryRows }}" hint-placeholder-val="{{ true }}">
-              <div role="rowgroup" style="background:#e6dfd0;font-weight:700">
-                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))">
-                  <div role="rowheader" style="position:sticky;left:0;background:#e6dfd0;text-align:left;padding:10px 12px">Итого</div>
-                  <sc-for list="{{ summaryTotals }}" as="value" hint-placeholder-count="5">
-                    <div role="cell" style="text-align:right;white-space:nowrap;padding:10px 12px">{{ value }}</div>
-                  </sc-for>
-                </div>
-              </div>
-            </sc-if>
-          </div>
-        </div>
-      </section>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
         <h2 style="margin:0;font-size:17px;color:#20201d">Динамика по неделям</h2>
           <div style="display:flex;flex-wrap:wrap;gap:4px;background:#eeeae1;border-radius:8px;padding:3px">
@@ -4530,6 +4481,46 @@ window.__resources = {}
             </sc-for>
           </div>
       </div>
+      <sc-if value="{{ allMetrics }}" hint-placeholder-val="{{ false }}">
+        <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
+          <div role="table" aria-label="Все показатели по неделям" style="width:max-content;font-size:13px;font-variant-numeric:tabular-nums">
+            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;font-weight:700">
+              <div role="columnheader" style="position:sticky;left:0;z-index:1;padding:10px 14px;background:#f2efe8">Категория / позиция</div>
+              <sc-for list="{{ metricGroups }}" as="group" hint-placeholder-count="5">
+                <div role="columnheader" style="grid-column:{{ group.span }};text-align:center;border-left:1px solid #d8d0c2;padding:10px 4px;background:{{ group.background }}">{{ group.label }}</div>
+              </sc-for>
+            </div>
+            <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};background:#f2efe8;color:#5b5850;font-size:12px;font-weight:600">
+              <div role="columnheader" style="position:sticky;left:0;z-index:1;background:#f2efe8"></div>
+              <sc-for list="{{ allMetricColumns }}" as="column" hint-placeholder-count="8">
+                <div role="columnheader" style="text-align:right;white-space:nowrap;padding:8px;border-left:{{ column.border }};background:{{ column.background }}">{{ column.label }}</div>
+              </sc-for>
+            </div>
+            <sc-for list="{{ allMetricRows }}" as="row" hint-placeholder-count="5">
+              <div role="row" style="display:grid;grid-template-columns:{{ allMetricGrid }};align-items:stretch;background:{{ row.background }};font-weight:{{ row.weight }};border-top:1px solid #eeeae1">
+                <div role="rowheader" style="position:sticky;left:0;z-index:1;background:{{ row.background }};padding:8px 12px 8px {{ row.padding }}">
+                  <sc-if value="{{ row.isCategory }}" hint-placeholder-val="{{ true }}">
+                    <button aria-expanded="{{ row.expanded }}" onClick="{{ row.onToggle }}" style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer">{{ row.arrow }} {{ row.name }}</button>
+                  </sc-if>
+                  <sc-if value="{{ row.isPlain }}" hint-placeholder-val="{{ false }}">{{ row.name }}</sc-if>
+                </div>
+                <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="8">
+                  <div role="cell" style="text-align:right;padding:8px;white-space:nowrap;border-left:{{ cell.border }};background:{{ cell.background }}">
+                    <sc-if value="{{ cell.editable }}" hint-placeholder-val="{{ false }}">
+                      <input value="{{ cell.value }}" onChange="{{ cell.onChange }}" aria-label="{{ cell.inputLabel }}" placeholder="—" inputmode="decimal" style="width:74px;font:inherit;text-align:right;padding:2px 5px;border-radius:5px;border:1px solid #d8d0c2;background:#fff;color:#a86b1f">
+                    </sc-if>
+                    <sc-if value="{{ cell.readOnly }}" hint-placeholder-val="{{ true }}">{{ cell.value }}</sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noCategoryRows }}" hint-placeholder-val="{{ false }}">
+              <div style="position:sticky;left:0;width:240px;padding:12px;color:#8a8579">Ничего не найдено</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ singleMetric }}" hint-placeholder-val="{{ true }}">
       <sc-if value="{{ kitchenLegend }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px;color:#5b5850;margin:-2px 0 12px">
           <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#e3f0dc;margin-right:5px"></span>{{ kitchenLegendGood }}</span>
@@ -4605,6 +4596,7 @@ window.__resources = {}
           </div>
         </sc-if>
       </div>
+      </sc-if>
     </sc-if>
 
     <!-- DATA TAB -->
@@ -6764,7 +6756,8 @@ class Component extends DCLogic {
     let tableRows = rowsSel;
     if (categoryFilter.length) tableRows = tableRows.filter(r => categoryFilter.includes(r.category));
     const searchNorm = normName(search);
-    const tableMetric = this.state.tableMetric;
+    const allMetrics = this.state.tableMetric === 'all';
+    const tableMetric = allMetrics ? 'revenue' : this.state.tableMetric;
     // столбец с базовым значением нужен только там, где шеф с ним сравнивает
     // Базовые значения ведёт шеф-повар, поэтому только по кухне
     const showBaseline = (tableMetric === 'markup' || tableMetric === 'cost') && section === 'kitchen';
@@ -6946,25 +6939,60 @@ class Component extends DCLogic {
       { key: 'revenue', label: 'Выручка' },
       { key: 'profit', label: 'Прибыль' },
     ];
-    const summaryColumns = metricDefs.map(m => m.key === 'cost' ? 'Себестоимость за ед.' : m.label);
-    const summaryValues = (agg) => metricDefs.map(m => metricValue(agg, m.key));
-    const summaryRows = this.state.tab === 'table' ? catEntries.flatMap(cat => {
-      const expanded = Boolean(searchNorm || this.state.expanded[cat.key]);
-      const category = {
-        name: cat.name, isCategory: true, expanded,
-        arrow: expanded ? '▾' : '▸', onToggle: () => this.toggleCategory(cat.key),
-        background: '#faf9f6', weight: 700, values: summaryValues(cat.total),
+    const metricGroups = [];
+    const allMetricColumns = [];
+    if (allMetrics && weeksSel.length) {
+      for (const [index, metric] of metricDefs.entries()) {
+        const background = index % 2 ? '#eae4d8' : '#f2efe8';
+        const columns = weeksSel.map(week => ({ week, label: weekLabel(week) }));
+        if (metric.key === 'markup' || metric.key === 'cost') {
+          columns.unshift({ baseline: true, label: metric.key === 'markup' ? 'База, %' : 'База, ₽' });
+        }
+        if (metric.key === 'cost') columns.push({ total: true, label: 'Итого' });
+        metricGroups.push({
+          label: metric.key === 'cost' ? 'Себестоимость за ед.' : metric.label,
+          span: `span ${columns.length}`, background,
+        });
+        allMetricColumns.push(...columns.map((column, i) => ({
+          ...column, metric: metric.key, background: column.total ? '#e6dfd0' : background,
+          border: i === 0 ? '1px solid #d8d0c2' : 'none',
+        })));
+      }
+    }
+    const allMetricGrid = allMetricColumns.length ? `240px repeat(${allMetricColumns.length}, 108px)` : '240px';
+    const allMetricRow = ({ category, item, total, byWeek, grand = false }) => {
+      const name = grand ? 'Итого' : (item || category.name);
+      const isCategory = !grand && !item;
+      const expanded = isCategory && Boolean(searchNorm || this.state.expanded[category.key]);
+      const background = grand ? '#f2efe8' : isCategory ? '#faf9f6' : '#fff';
+      return {
+        name, isCategory, isPlain: !isCategory, expanded, arrow: expanded ? '▾' : '▸',
+        onToggle: isCategory ? () => this.toggleCategory(category.key) : undefined,
+        background, weight: isCategory || grand ? 700 : 400, padding: item ? '28px' : '12px',
+        cells: allMetricColumns.map(column => {
+          const { metric, border } = column;
+          const editable = column.baseline && !grand && section === 'kitchen';
+          const agg = column.total ? total : byWeek.get(column.week);
+          return {
+            border, editable, readOnly: !editable,
+            background: column.total ? '#efe9dc' : background,
+            value: editable ? this.getBaseline(metric, section, category.name, item) : agg ? metricValue(agg, metric) : '—',
+            inputLabel: editable ? `${name} · ${metric === 'markup' ? 'базовая наценка' : 'базовая себестоимость'}` : '',
+            onChange: editable ? (e) => this.setBaseline(metric, section, category.name, item, e.target.value) : undefined,
+          };
+        }),
       };
-      const items = expanded ? cat.items.slice().sort(compareItems).map(item => ({
-        name: item.name, isItem: true, background: '#fff', weight: 400,
-        values: summaryValues(item.total),
-      })) : [];
-      return [category, ...items];
+    };
+    const allMetricRows = allMetrics ? catEntries.flatMap(category => {
+      const row = allMetricRow({ category, total: category.total, byWeek: category.byWeek });
+      if (!row.expanded) return [row];
+      return [row, ...category.items.slice().sort(compareItems).map(item =>
+        allMetricRow({ category, item: item.name, total: item.total, byWeek: item.weekMap }))];
     }) : [];
-    const summaryTotals = summaryRows.length ? summaryValues(grandTotalAgg) : [];
+    if (allMetricRows.length) allMetricRows.push(allMetricRow({ total: grandTotalAgg, byWeek: grandByWeek, grand: true }));
 
-    const metricTags = metricDefs.map(m => {
-      const active = tableMetric === m.key;
+    const metricTags = [...metricDefs, { key: 'all', label: 'Все показатели' }].map(m => {
+      const active = this.state.tableMetric === m.key;
       return { label: m.label, onClick: () => this.setTableMetric(m.key), bg: active ? '#20201d' : 'transparent', color: active ? '#f7f5f0' : '#5b5850' };
     });
 
@@ -7298,7 +7326,7 @@ class Component extends DCLogic {
       tableGridCols, showBaseline,
       baselineHeader: tableMetric === 'markup' ? 'База, %' : 'База, ₽',
       weekColumns,
-      metricTags, summaryColumns, summaryRows, summaryTotals, hasSummaryRows: summaryRows.length > 0,
+      metricTags, allMetrics, singleMetric: !allMetrics, allMetricGrid, allMetricColumns, allMetricRows, metricGroups,
       categoryRows, noCategoryRows: categoryRows.length === 0,
       grandTotalCells, grandTotalCell,
       fileInputRef: this.fileInputRef, importInputRef: this.importInputRef,
