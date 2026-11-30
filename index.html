@@ -2758,11 +2758,6 @@ window.__resources = {}
               </div>
             </sc-if>
           </div>
-          <div style="display:flex;gap:4px;background:#eeeae1;border-radius:8px;padding:3px">
-            <sc-for list="{{ metricTags }}" as="m" hint-placeholder-count="5">
-              <button onClick="{{ m.onClick }}" style="border:none;font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:6px;cursor:pointer;background:{{ m.bg }};color:{{ m.color }}">{{ m.label }}</button>
-            </sc-for>
-          </div>
         </sc-if>
 
         <div style="margin-left:auto;font-size:12px;color:#8a8579">{{ periodRangeLabel }}</div>
@@ -3461,6 +3456,59 @@ window.__resources = {}
 
     <!-- TABLE TAB -->
     <sc-if value="{{ tabIsTable }}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Все показатели за период" style="margin:0 0 24px">
+        <h2 style="margin:0 0 10px;font-size:17px;color:#20201d">Все показатели за период</h2>
+        <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
+          <div role="table" style="width:100%;min-width:700px;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums">
+            <div role="rowgroup" style="background:#f2efe8;color:#5b5850">
+              <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))">
+                <div role="columnheader" style="position:sticky;left:0;min-width:155px;background:#f2efe8;text-align:left;padding:11px 12px">Категория / позиция</div>
+                <sc-for list="{{ summaryColumns }}" as="column" hint-placeholder-count="5">
+                  <div role="columnheader" style="text-align:right;white-space:nowrap;padding:11px 12px">{{ column }}</div>
+                </sc-for>
+              </div>
+            </div>
+            <div role="rowgroup">
+              <sc-for list="{{ summaryRows }}" as="row" hint-placeholder-count="6">
+                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr));background:{{ row.background }};font-weight:{{ row.weight }}">
+                  <div role="rowheader" style="position:sticky;left:0;background:{{ row.background }};text-align:left;font-weight:inherit;padding:9px 12px;border-top:1px solid #eeeae1">
+                    <sc-if value="{{ row.isCategory }}" hint-placeholder-val="{{ true }}">
+                      <button aria-expanded="{{ row.expanded }}" onClick="{{ row.onToggle }}" style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer">{{ row.arrow }} {{ row.name }}</button>
+                    </sc-if>
+                    <sc-if value="{{ row.isItem }}" hint-placeholder-val="{{ false }}">
+                      <span style="display:block;padding-left:15px">{{ row.name }}</span>
+                    </sc-if>
+                  </div>
+                  <sc-for list="{{ row.values }}" as="value" hint-placeholder-count="5">
+                    <div role="cell" style="text-align:right;white-space:nowrap;padding:9px 12px;border-top:1px solid #eeeae1">{{ value }}</div>
+                  </sc-for>
+                </div>
+              </sc-for>
+              <sc-if value="{{ noCategoryRows }}" hint-placeholder-val="{{ false }}">
+                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))"><div role="cell" style="grid-column:1/-1;padding:12px;color:#8a8579">Нет данных по выбранным фильтрам</div></div>
+              </sc-if>
+            </div>
+            <sc-if value="{{ hasSummaryRows }}" hint-placeholder-val="{{ true }}">
+              <div role="rowgroup" style="background:#e6dfd0;font-weight:700">
+                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))">
+                  <div role="rowheader" style="position:sticky;left:0;background:#e6dfd0;text-align:left;padding:10px 12px">Итого</div>
+                  <sc-for list="{{ summaryTotals }}" as="value" hint-placeholder-count="5">
+                    <div role="cell" style="text-align:right;white-space:nowrap;padding:10px 12px">{{ value }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </section>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0;font-size:17px;color:#20201d">Динамика по неделям</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;background:#eeeae1;border-radius:8px;padding:3px">
+            <sc-for list="{{ metricTags }}" as="m" hint-placeholder-count="5">
+              <button onClick="{{ m.onClick }}" style="border:none;font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:6px;cursor:pointer;background:{{ m.bg }};color:{{ m.color }}">{{ m.label }}</button>
+            </sc-for>
+          </div>
+      </div>
       <sc-if value="{{ kitchenLegend }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px;color:#5b5850;margin:-2px 0 12px">
           <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#e3f0dc;margin-right:5px"></span>{{ kitchenLegendGood }}</span>
@@ -3731,11 +3779,6 @@ window.__resources = {}
               </div>
             </sc-if>
           </div>
-          <div style="display:flex;gap:4px;background:#eeeae1;border-radius:8px;padding:3px">
-            <sc-for list="{{ metricTags }}" as="m" hint-placeholder-count="5">
-              <button onClick="{{ m.onClick }}" style="border:none;font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:6px;cursor:pointer;background:{{ m.bg }};color:{{ m.color }}">{{ m.label }}</button>
-            </sc-for>
-          </div>
         </sc-if>
 
         <div style="margin-left:auto;font-size:12px;color:#8a8579">{{ periodRangeLabel }}</div>
@@ -4434,6 +4477,59 @@ window.__resources = {}
 
     <!-- TABLE TAB -->
     <sc-if value="{{ tabIsTable }}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Все показатели за период" style="margin:0 0 24px">
+        <h2 style="margin:0 0 10px;font-size:17px;color:#20201d">Все показатели за период</h2>
+        <div style="overflow-x:auto;background:#fff;border:1px solid rgba(32,32,29,0.10);border-radius:14px">
+          <div role="table" style="width:100%;min-width:700px;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums">
+            <div role="rowgroup" style="background:#f2efe8;color:#5b5850">
+              <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))">
+                <div role="columnheader" style="position:sticky;left:0;min-width:155px;background:#f2efe8;text-align:left;padding:11px 12px">Категория / позиция</div>
+                <sc-for list="{{ summaryColumns }}" as="column" hint-placeholder-count="5">
+                  <div role="columnheader" style="text-align:right;white-space:nowrap;padding:11px 12px">{{ column }}</div>
+                </sc-for>
+              </div>
+            </div>
+            <div role="rowgroup">
+              <sc-for list="{{ summaryRows }}" as="row" hint-placeholder-count="6">
+                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr));background:{{ row.background }};font-weight:{{ row.weight }}">
+                  <div role="rowheader" style="position:sticky;left:0;background:{{ row.background }};text-align:left;font-weight:inherit;padding:9px 12px;border-top:1px solid #eeeae1">
+                    <sc-if value="{{ row.isCategory }}" hint-placeholder-val="{{ true }}">
+                      <button aria-expanded="{{ row.expanded }}" onClick="{{ row.onToggle }}" style="padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer">{{ row.arrow }} {{ row.name }}</button>
+                    </sc-if>
+                    <sc-if value="{{ row.isItem }}" hint-placeholder-val="{{ false }}">
+                      <span style="display:block;padding-left:15px">{{ row.name }}</span>
+                    </sc-if>
+                  </div>
+                  <sc-for list="{{ row.values }}" as="value" hint-placeholder-count="5">
+                    <div role="cell" style="text-align:right;white-space:nowrap;padding:9px 12px;border-top:1px solid #eeeae1">{{ value }}</div>
+                  </sc-for>
+                </div>
+              </sc-for>
+              <sc-if value="{{ noCategoryRows }}" hint-placeholder-val="{{ false }}">
+                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))"><div role="cell" style="grid-column:1/-1;padding:12px;color:#8a8579">Нет данных по выбранным фильтрам</div></div>
+              </sc-if>
+            </div>
+            <sc-if value="{{ hasSummaryRows }}" hint-placeholder-val="{{ true }}">
+              <div role="rowgroup" style="background:#e6dfd0;font-weight:700">
+                <div role="row" style="display:grid;grid-template-columns:minmax(175px,2fr) repeat(5,minmax(98px,1fr))">
+                  <div role="rowheader" style="position:sticky;left:0;background:#e6dfd0;text-align:left;padding:10px 12px">Итого</div>
+                  <sc-for list="{{ summaryTotals }}" as="value" hint-placeholder-count="5">
+                    <div role="cell" style="text-align:right;white-space:nowrap;padding:10px 12px">{{ value }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </section>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0;font-size:17px;color:#20201d">Динамика по неделям</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;background:#eeeae1;border-radius:8px;padding:3px">
+            <sc-for list="{{ metricTags }}" as="m" hint-placeholder-count="5">
+              <button onClick="{{ m.onClick }}" style="border:none;font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:6px;cursor:pointer;background:{{ m.bg }};color:{{ m.color }}">{{ m.label }}</button>
+            </sc-for>
+          </div>
+      </div>
       <sc-if value="{{ kitchenLegend }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px;color:#5b5850;margin:-2px 0 12px">
           <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#e3f0dc;margin-right:5px"></span>{{ kitchenLegendGood }}</span>
@@ -6850,6 +6946,23 @@ class Component extends DCLogic {
       { key: 'revenue', label: 'Выручка' },
       { key: 'profit', label: 'Прибыль' },
     ];
+    const summaryColumns = metricDefs.map(m => m.key === 'cost' ? 'Себестоимость за ед.' : m.label);
+    const summaryValues = (agg) => metricDefs.map(m => metricValue(agg, m.key));
+    const summaryRows = this.state.tab === 'table' ? catEntries.flatMap(cat => {
+      const expanded = Boolean(searchNorm || this.state.expanded[cat.key]);
+      const category = {
+        name: cat.name, isCategory: true, expanded,
+        arrow: expanded ? '▾' : '▸', onToggle: () => this.toggleCategory(cat.key),
+        background: '#faf9f6', weight: 700, values: summaryValues(cat.total),
+      };
+      const items = expanded ? cat.items.slice().sort(compareItems).map(item => ({
+        name: item.name, isItem: true, background: '#fff', weight: 400,
+        values: summaryValues(item.total),
+      })) : [];
+      return [category, ...items];
+    }) : [];
+    const summaryTotals = summaryRows.length ? summaryValues(grandTotalAgg) : [];
+
     const metricTags = metricDefs.map(m => {
       const active = tableMetric === m.key;
       return { label: m.label, onClick: () => this.setTableMetric(m.key), bg: active ? '#20201d' : 'transparent', color: active ? '#f7f5f0' : '#5b5850' };
@@ -7185,7 +7298,7 @@ class Component extends DCLogic {
       tableGridCols, showBaseline,
       baselineHeader: tableMetric === 'markup' ? 'База, %' : 'База, ₽',
       weekColumns,
-      metricTags,
+      metricTags, summaryColumns, summaryRows, summaryTotals, hasSummaryRows: summaryRows.length > 0,
       categoryRows, noCategoryRows: categoryRows.length === 0,
       grandTotalCells, grandTotalCell,
       fileInputRef: this.fileInputRef, importInputRef: this.importInputRef,
