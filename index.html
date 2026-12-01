@@ -4890,6 +4890,10 @@ function isServiceItem(name) {
   return n === 'открытое блюдо' || n === 'комплимент' || n.startsWith('-') || n === normName(REMAINDER_NAME);
 }
 
+function includeInsightRow(row) {
+  return row.section !== 'kitchen' || normName(row.category).replace(/^\((.*)\)$/, '$1') !== 'без категории';
+}
+
 function insightItems(rows) {
   const map = new Map();
   for (const r of rows) {
@@ -4999,7 +5003,9 @@ function markupReviewInsights(rowsCur, rowsPrev, per) {
 }
 
 function buildInsights(ctx) {
-  const { rowsCur, rowsPrev, weeksCur, weeksPrev } = ctx;
+  const { weeksCur, weeksPrev } = ctx;
+  const rowsCur = ctx.rowsCur.filter(includeInsightRow);
+  const rowsPrev = ctx.rowsPrev.filter(includeInsightRow);
   const out = [];
   if (!rowsCur.length) return out;
   const nCur = weeksCur.length || 1;
@@ -6424,11 +6430,11 @@ class Component extends DCLogic {
       if (h.item) {
         const target = normName(h.item.name);
         for (const it of (db.weeks[wk] && db.weeks[wk][h.item.section]) || []) {
-          if (normName(it.name) !== target) continue;
+          if (!includeInsightRow({ ...it, section: h.item.section }) || normName(it.name) !== target) continue;
           qty += it.qty || 0; profit += it.profit || 0; revenue += it.revenue || 0;
         }
       } else {
-        const a = this.weekAggregate(db, wk, h.section || 'all');
+        const a = this.weekAggregate(db, wk, h.section || 'all', includeInsightRow);
         qty += a.qty; profit += a.profit; revenue += a.revenue;
       }
     }
@@ -6442,9 +6448,10 @@ class Component extends DCLogic {
     this.setState({ db });
   };
 
-  weekAggregate(db, wk, section) {
+  weekAggregate(db, wk, section, includeRow) {
     const rows = this.flatten(db, [wk], section);
-    const agg = this.aggregate(rows);
+    const aggRows = includeRow ? rows.filter(includeRow) : rows;
+    const agg = this.aggregate(aggRows);
     const banquets = this.state.groupFilter ? [] : (db.banquets || []).filter(b => b.weekIso === wk);
     for (const b of banquets) {
       if (section === 'all') { agg.revenue += (b.kitchenRevenue || 0) + (b.barRevenue || 0); agg.profit += (b.kitchenProfit || 0) + (b.barProfit || 0); }
@@ -7144,7 +7151,7 @@ class Component extends DCLogic {
     // ---------- инсайты и гипотезы ----------
     const insights = buildInsights({
       rowsCur: rowsSel, rowsPrev, weeksCur: weeksSel, weeksPrev,
-      weekly: weeksSel.map(wk => ({ wk, ...this.weekAggregate(db, wk, section) })),
+      weekly: weeksSel.map(wk => ({ wk, ...this.weekAggregate(db, wk, section, includeInsightRow) })),
     });
     const hypotheses = db.hypotheses || [];
     const KIND = {
